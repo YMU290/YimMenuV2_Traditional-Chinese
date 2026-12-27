@@ -52,4 +52,6 @@ target_compile_options(${PROJECT_NAME} PRIVATE
     # Do not warn about non-reproducible code
     $<$<COMPILE_LANG_AND_ID:C,Clang>:-Wno-date-time>
     $<$<COMPILE_LANG_AND_ID:CXX,Clang>:-Wno-date-time>
+    # Build Chinese source literals consistently as UTF-8 under MSVC.
+    $<$<COMPILE_LANG_AND_ID:CXX,MSVC>:/utf-8>
 )
